@@ -1,0 +1,11 @@
+dept_id,dept_name,division
+D01,Technology,Product & Engineering
+D02,Data & Analytics,Product & Engineering
+D03,Sales,Revenue
+D04,Marketing,Revenue
+D05,Customer Success,Revenue
+D06,Finance,Corporate
+D07,Human Resources,Corporate
+D08,Legal & Compliance,Corporate
+D09,Operations,Corporate
+D10,Consulting,Advisory

@@ -1,0 +1,10 @@
+HR RECRUITMENT ANALYTICS - DATA QUALITY REPORT
+==================================================
+Requisitions: 260 rows
+Candidates (post-dedup): 3391 rows (removed 51 duplicates)
+Interviews: 4507 rows
+Offers: 751 rows
+Missing experience_years imputed with median: 4.9 years
+Orphan candidates (no matching req): 0
+Orphan interviews (no matching candidate): 0
+Orphan offers (no matching candidate): 0

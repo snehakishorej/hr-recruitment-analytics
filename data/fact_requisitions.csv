@@ -1,0 +1,261 @@
+req_id,dept_id,job_title,level,location,recruiter_id,priority,open_date,target_tat_days,status,close_date,budgeted_ctc_lpa,headcount_requested
+REQ0001,D01,Cloud Architect,Lead,Bengaluru,R009,High,2025-04-15,30,On Hold,,19.4,1
+REQ0002,D06,FP&A Manager,Mid,Remote,R005,Low,2024-07-15,30,Closed - Filled,2024-07-24,6.4,2
+REQ0003,D02,Data Engineer,Senior,Mumbai,R006,Medium,2024-10-11,75,Closed - Cancelled,2024-12-29,28.6,1
+REQ0004,D02,Analytics Manager,Mid,Mumbai,R008,Medium,2025-10-12,45,Closed - Filled,2025-11-05,16.5,3
+REQ0005,D09,Operations Analyst,Entry,Remote,R006,Medium,2024-11-28,30,Closed - Filled,2024-12-14,21.7,1
+REQ0006,D10,Engagement Manager,Lead,Chennai,R008,High,2024-11-18,45,Closed - Cancelled,2025-01-22,16.0,1
+REQ0007,D09,Process Excellence Manager,Lead,Pune,R004,Low,2025-08-21,75,Open,,19.0,1
+REQ0008,D08,Legal Counsel,Mid,Remote,R011,Medium,2024-02-18,30,Closed - Filled,2024-02-24,36.2,1
+REQ0009,D07,Comp & Benefits Analyst,Entry,Chennai,R012,High,2025-06-25,60,On Hold,,12.2,2
+REQ0010,D05,Onboarding Specialist,Mid,Hyderabad,R001,Low,2024-12-14,30,Closed - Filled,2025-04-02,28.9,2
+REQ0011,D05,Onboarding Specialist,Senior,Remote,R011,Medium,2024-07-01,30,Open,,11.0,1
+REQ0012,D06,Financial Analyst,Lead,Bengaluru,R002,Low,2025-07-06,30,Closed - Filled,2025-08-08,42.9,2
+REQ0013,D05,Customer Success Manager,Entry,Bengaluru,R012,Medium,2024-02-29,45,Open,,43.6,1
+REQ0014,D09,Operations Analyst,Mid,Pune,R009,Low,2024-05-11,75,On Hold,,37.1,1
+REQ0015,D04,Content Strategist,Senior,Hyderabad,R009,Medium,2024-11-15,75,On Hold,,16.5,1
+REQ0016,D02,BI Developer,Entry,Bengaluru,R012,Medium,2024-01-22,45,Closed - Filled,2024-03-08,9.0,1
+REQ0017,D01,DevOps Engineer,Lead,Mumbai,R009,High,2024-03-13,45,Closed - Filled,2024-04-05,5.4,3
+REQ0018,D10,Engagement Manager,Lead,Mumbai,R002,High,2025-04-29,45,Open,,41.3,1
+REQ0019,D07,Comp & Benefits Analyst,Entry,Bengaluru,R007,Medium,2025-04-23,30,Closed - Cancelled,2025-06-06,25.3,2
+REQ0020,D02,Data Scientist,Mid,Hyderabad,R003,High,2024-07-15,45,Closed - Filled,2024-07-28,11.6,1
+REQ0021,D02,Data Engineer,Manager,Remote,R001,Low,2025-07-17,30,Closed - Filled,2025-08-27,12.0,3
+REQ0022,D04,Content Strategist,Lead,Bengaluru,R003,Medium,2025-02-20,75,Closed - Filled,2025-05-02,17.3,3
+REQ0023,D05,Support Associate,Manager,Chennai,R012,Medium,2024-10-19,75,Closed - Cancelled,2024-11-04,18.6,1
+REQ0024,D04,Marketing Executive,Entry,Bengaluru,R010,Medium,2025-08-16,30,Open,,15.5,3
+REQ0025,D09,Operations Analyst,Entry,Delhi NCR,R002,Medium,2024-02-28,30,Open,,26.3,1
+REQ0026,D02,Analytics Manager,Lead,Chennai,R010,Medium,2024-09-09,30,Closed - Filled,2024-09-23,36.9,1
+REQ0027,D05,Customer Success Manager,Lead,Mumbai,R011,Medium,2025-11-16,60,Closed - Filled,2025-12-15,37.4,1
+REQ0028,D02,Data Analyst,Mid,Delhi NCR,R005,High,2025-04-14,30,Closed - Filled,2025-05-22,33.9,1
+REQ0029,D02,Data Scientist,Manager,Chennai,R005,Medium,2025-01-13,60,Closed - Filled,2025-02-07,29.6,3
+REQ0030,D09,Operations Analyst,Entry,Mumbai,R005,High,2025-11-14,60,On Hold,,17.6,1
+REQ0031,D09,Operations Analyst,Senior,Mumbai,R011,Medium,2024-10-05,60,Closed - Filled,2024-11-14,16.8,1
+REQ0032,D08,Compliance Officer,Senior,Bengaluru,R001,Medium,2024-02-22,30,Closed - Cancelled,2024-04-16,40.4,1
+REQ0033,D05,Customer Success Manager,Entry,Bengaluru,R012,Low,2025-03-28,75,Closed - Filled,2025-04-27,8.9,1
+REQ0034,D06,FP&A Manager,Entry,Pune,R006,Low,2025-07-19,45,Closed - Filled,2025-09-29,35.6,2
+REQ0035,D01,DevOps Engineer,Senior,Remote,R009,Low,2024-08-03,45,Closed - Cancelled,2024-10-07,25.4,1
+REQ0036,D10,Engagement Manager,Mid,Hyderabad,R001,High,2024-06-07,45,Open,,21.5,3
+REQ0037,D07,Talent Acquisition Specialist,Entry,Hyderabad,R014,High,2024-09-30,45,Open,,5.0,1
+REQ0038,D04,Brand Manager,Mid,Mumbai,R001,Medium,2024-12-24,60,Open,,8.4,1
+REQ0039,D05,Customer Success Manager,Lead,Chennai,R014,Medium,2024-10-12,60,Closed - Cancelled,2024-12-05,24.9,3
+REQ0040,D02,BI Developer,Manager,Hyderabad,R006,Medium,2024-07-01,60,Closed - Filled,2024-08-10,14.2,1
+REQ0041,D10,Engagement Manager,Mid,Pune,R001,Medium,2024-04-28,75,Open,,20.8,1
+REQ0042,D09,Operations Analyst,Senior,Delhi NCR,R006,Medium,2025-01-07,75,Closed - Filled,2025-02-09,15.9,1
+REQ0043,D05,Onboarding Specialist,Senior,Delhi NCR,R003,High,2024-11-12,75,Closed - Filled,2025-02-24,42.1,1
+REQ0044,D07,Talent Acquisition Specialist,Entry,Pune,R005,High,2025-09-22,60,Closed - Filled,2025-12-02,37.0,2
+REQ0045,D10,Engagement Manager,Mid,Delhi NCR,R008,Medium,2024-11-25,75,Closed - Filled,2025-04-08,40.6,3
+REQ0046,D03,Sales Executive,Mid,Chennai,R005,High,2024-10-17,60,Closed - Filled,2025-02-15,17.0,1
+REQ0047,D01,Software Engineer,Entry,Hyderabad,R007,Low,2024-09-07,75,Closed - Filled,2024-11-18,13.3,1
+REQ0048,D07,Comp & Benefits Analyst,Entry,Remote,R014,Medium,2025-02-13,45,Closed - Filled,2025-05-09,4.3,1
+REQ0049,D07,Talent Acquisition Specialist,Mid,Remote,R002,Medium,2024-06-29,75,Closed - Filled,2024-08-18,21.1,2
+REQ0050,D09,Process Excellence Manager,Manager,Hyderabad,R003,Medium,2025-03-29,75,Open,,13.1,1
+REQ0051,D05,Customer Success Manager,Manager,Hyderabad,R011,High,2025-10-14,60,Open,,8.9,1
+REQ0052,D05,Customer Success Manager,Manager,Bengaluru,R003,High,2024-10-05,60,Closed - Filled,2024-12-13,25.3,1
+REQ0053,D03,Account Manager,Manager,Hyderabad,R007,High,2024-03-06,75,Closed - Filled,2024-05-01,18.9,2
+REQ0054,D07,HR Business Partner,Senior,Pune,R013,Medium,2025-08-12,75,Closed - Filled,2025-10-13,15.7,2
+REQ0055,D07,Talent Acquisition Specialist,Lead,Bengaluru,R007,Medium,2025-05-14,45,Closed - Filled,2025-05-21,29.0,1
+REQ0056,D07,Talent Acquisition Specialist,Manager,Bengaluru,R007,Medium,2025-04-23,45,On Hold,,24.6,1
+REQ0057,D02,Data Engineer,Senior,Hyderabad,R006,High,2024-05-18,75,Closed - Filled,2024-07-12,24.1,1
+REQ0058,D07,HR Generalist,Lead,Bengaluru,R012,Medium,2025-03-07,60,Open,,44.4,3
+REQ0059,D06,Financial Analyst,Entry,Remote,R001,Low,2025-10-27,30,Open,,13.9,1
+REQ0060,D01,Engineering Manager,Entry,Delhi NCR,R004,Medium,2024-06-05,45,Closed - Filled,2024-07-22,35.2,1
+REQ0061,D06,Financial Analyst,Mid,Pune,R002,Medium,2025-09-12,30,Open,,13.7,3
+REQ0062,D10,Engagement Manager,Mid,Bengaluru,R010,Medium,2025-01-19,75,On Hold,,33.9,1
+REQ0063,D02,BI Developer,Manager,Remote,R001,Medium,2025-12-01,30,Open,,19.1,1
+REQ0064,D06,Financial Analyst,Lead,Remote,R008,High,2025-06-02,60,Closed - Filled,2025-10-03,7.7,3
+REQ0065,D08,Legal Counsel,Senior,Delhi NCR,R013,Low,2025-03-21,45,Open,,38.2,2
+REQ0066,D08,Compliance Officer,Mid,Remote,R002,High,2025-08-29,60,Closed - Filled,2025-12-29,11.6,1
+REQ0067,D08,Compliance Officer,Senior,Mumbai,R008,High,2024-12-10,30,Closed - Filled,2025-01-06,4.7,2
+REQ0068,D06,Accounts Executive,Manager,Mumbai,R002,High,2025-09-02,60,Closed - Filled,2025-10-06,13.3,1
+REQ0069,D09,Operations Analyst,Entry,Bengaluru,R005,High,2025-05-02,75,Closed - Filled,2025-05-27,19.9,1
+REQ0070,D05,Onboarding Specialist,Manager,Pune,R007,Low,2025-08-18,60,Closed - Filled,2025-10-27,9.6,1
+REQ0071,D06,FP&A Manager,Mid,Bengaluru,R012,High,2025-04-09,60,Closed - Filled,2025-05-05,40.0,1
+REQ0072,D09,Operations Analyst,Senior,Chennai,R010,Low,2024-07-15,45,Open,,14.6,1
+REQ0073,D05,Customer Success Manager,Mid,Pune,R001,Medium,2024-07-17,60,Closed - Filled,2024-08-25,37.5,1
+REQ0074,D01,Software Engineer,Mid,Chennai,R014,Medium,2025-07-20,60,Closed - Cancelled,2025-11-17,7.8,1
+REQ0075,D01,Engineering Manager,Senior,Mumbai,R001,High,2024-10-18,75,Closed - Filled,2025-01-02,18.3,2
+REQ0076,D02,Data Analyst,Entry,Mumbai,R003,Low,2025-02-14,75,Closed - Filled,2025-06-01,40.8,3
+REQ0077,D02,Data Scientist,Manager,Mumbai,R013,Medium,2024-05-01,75,Closed - Filled,2024-07-16,7.4,1
+REQ0078,D08,Compliance Officer,Manager,Bengaluru,R010,Low,2025-08-25,75,Closed - Filled,2025-11-14,40.8,1
+REQ0079,D04,Content Strategist,Mid,Delhi NCR,R002,High,2024-09-27,30,closed - filled,2024-10-28,10.6,1
+REQ0080,D10,Senior Consultant,Senior,Chennai,R014,Medium,2024-10-25,30,Closed - Filled,2024-11-08,32.4,1
+REQ0081,D05,Onboarding Specialist,Manager,Mumbai,R011,High,2025-08-26,45,Closed - Filled,2025-09-08,13.7,1
+REQ0082,D03,Sales Executive,Manager,Chennai,R014,Medium,2024-03-02,45,Open,,17.3,1
+REQ0083,D02,Data Engineer,Manager,Delhi NCR,R008,Medium,2024-11-07,75,On Hold,,34.6,1
+REQ0084,D07,HR Generalist,Mid,Chennai,R014,Low,2025-09-10,60,Closed - Filled,2025-11-28,38.8,1
+REQ0085,D01,Cloud Architect,Mid,Hyderabad,R009,Medium,2024-10-02,30,Open,,31.0,3
+REQ0086,D03,Business Development Rep,Lead,Pune,R007,Medium,2025-10-12,75,On Hold,,27.3,1
+REQ0087,D03,Sales Director,Lead,Remote,R013,Medium,2025-02-25,75,Closed - Filled,2025-04-18,14.0,1
+REQ0088,D06,Accounts Executive,Lead,Remote,R009,Low,2024-11-27,30,On Hold,,43.9,1
+REQ0089,D09,Process Excellence Manager,Senior,Delhi NCR,R013,Medium,2025-02-27,30,Closed - Filled,2025-03-12,40.6,1
+REQ0090,D01,Senior Software Engineer,Lead,Chennai,R008,High,2024-09-30,45,On Hold,,29.9,3
+REQ0091,D10,Consultant,Manager,Hyderabad,R002,High,2024-06-11,60,Closed - Filled,2024-08-01,24.2,2
+REQ0092,D02,Data Engineer,Senior,Delhi NCR,R012,High,2024-04-30,45,Closed - Filled,2024-08-02,33.6,2
+REQ0093,D08,Legal Counsel,Manager,Delhi NCR,R012,Low,2025-04-12,45,Closed - Filled,2025-04-27,43.1,2
+REQ0094,D05,Support Associate,Senior,Chennai,R005,Low,2024-12-14,60,Open,,41.5,1
+REQ0095,D08,Legal Counsel,Manager,Remote,R009,Medium,2025-04-02,75,Closed - Filled,2025-06-29,4.6,3
+REQ0096,D04,Content Strategist,Lead,Bengaluru,R006,Medium,2025-08-08,75,Closed - Filled,2025-10-05,43.5,2
+REQ0097,D07,Comp & Benefits Analyst,Entry,Mumbai,R009,Low,2025-11-10,45,Closed - Filled,2025-12-31,16.1,1
+REQ0098,D02,Data Engineer,Mid,Hyderabad,R014,Medium,2024-04-12,75,Closed - Filled,2024-08-15,10.9,1
+REQ0099,D08,Compliance Officer,Senior,Remote,R011,Low,2024-12-12,75,Closed - Cancelled,2025-01-29,42.4,1
+REQ0100,D06,FP&A Manager,Mid,Chennai,R011,Low,2025-05-14,30,Closed - Filled,2025-06-22,29.2,3
+REQ0101,D02,Data Engineer,Senior,Bengaluru,R001,Medium,2024-04-10,30,Closed - Filled,2024-05-06,34.4,1
+REQ0102,D06,Accounts Executive,Lead,Delhi NCR,R011,Medium,2025-03-17,45,Closed - Filled,2025-03-31,32.8,1
+REQ0103,D02,Analytics Manager,Manager,Mumbai,R004,Medium,2025-01-26,45,closed - filled,2025-02-06,37.2,1
+REQ0104,D05,Onboarding Specialist,Manager,Mumbai,R002,Medium,2024-01-10,75,Open,,39.5,1
+REQ0105,D10,Senior Consultant,Lead,Remote,R005,High,2025-10-16,75,Closed - Cancelled,2025-11-14,25.0,1
+REQ0106,D08,Legal Counsel,Manager,Pune,R012,High,2024-08-30,75,Closed - Filled,2025-02-02,32.8,3
+REQ0107,D07,HR Generalist,Lead,Remote,R005,Medium,2024-01-09,30,Open,,36.6,1
+REQ0108,D06,Financial Analyst,Mid,Chennai,R002,Low,2025-10-13,45,closed - cancelled,2025-11-20,17.9,1
+REQ0109,D05,Support Associate,Entry,Pune,R006,Medium,2024-02-04,60,Open,,19.4,1
+REQ0110,D03,Sales Director,Senior,Remote,R008,Low,2025-06-27,60,Open,,7.9,1
+REQ0111,D06,Financial Analyst,Mid,Remote,R011,Medium,2025-04-24,30,Closed - Filled,2025-05-11,26.2,3
+REQ0112,D09,Process Excellence Manager,Manager,Bengaluru,R008,Medium,2024-04-02,75,Closed - Filled,2024-06-08,28.2,2
+REQ0113,D05,Onboarding Specialist,Mid,Hyderabad,R001,Medium,2025-01-25,60,Closed - Filled,2025-03-01,25.4,3
+REQ0114,D06,FP&A Manager,Lead,Chennai,R005,Medium,2024-08-14,30,Closed - Cancelled,2024-10-04,12.8,1
+REQ0115,D01,Software Engineer,Mid,Delhi NCR,R003,Medium,2024-11-07,75,Closed - Filled,2024-12-12,25.8,1
+REQ0116,D09,Process Excellence Manager,Entry,Remote,R008,Medium,2025-08-24,45,Open,,26.2,3
+REQ0117,D05,Customer Success Manager,Mid,Remote,R006,High,2025-01-14,45,Closed - Filled,2025-02-27,33.8,1
+REQ0118,D09,Process Excellence Manager,Entry,Remote,R014,Medium,2024-03-03,75,closed - filled,2024-05-06,36.6,1
+REQ0119,D10,Consultant,Mid,Remote,R010,High,2024-02-21,60,Closed - Filled,2024-04-30,22.0,2
+REQ0120,D09,Operations Analyst,Mid,Pune,R013,High,2025-08-23,45,Open,,7.2,3
+REQ0121,D01,DevOps Engineer,Mid,Bengaluru,R011,Low,2024-05-28,45,Closed - Filled,2024-07-21,11.1,1
+REQ0122,D06,Financial Analyst,Senior,Bengaluru,R003,Medium,2025-08-25,60,Closed - Filled,2025-11-23,14.3,1
+REQ0123,D02,Data Engineer,Entry,Hyderabad,R009,High,2025-04-04,60,Closed - Filled,2025-08-31,15.5,1
+REQ0124,D09,Process Excellence Manager,Lead,Remote,R007,Medium,2025-04-14,30,Closed - Filled,2025-05-17,34.3,1
+REQ0125,D08,Legal Counsel,Entry,Mumbai,R005,Medium,2024-03-23,60,Closed - Filled,2024-09-16,14.2,1
+REQ0126,D06,Accounts Executive,Manager,Hyderabad,R002,Medium,2025-09-03,60,Closed - Filled,2025-12-11,35.1,1
+REQ0127,D09,Operations Analyst,Lead,Pune,R014,Medium,2025-03-16,75,Open,,4.6,1
+REQ0128,D02,BI Developer,Senior,Mumbai,R011,Low,2025-03-13,60,closed - cancelled,2025-04-24,24.2,1
+REQ0129,D02,Data Analyst,Senior,Remote,R003,Medium,2025-03-18,30,Open,,23.4,1
+REQ0130,D09,Process Excellence Manager,Lead,Remote,R012,High,2025-11-17,30,Closed - Filled,2025-12-31,21.8,1
+REQ0131,D05,Support Associate,Lead,Mumbai,R014,High,2024-04-16,45,Closed - Filled,2024-07-29,5.9,2
+REQ0132,D06,Financial Analyst,Manager,Remote,R014,Medium,2024-10-12,45,Open,,19.4,1
+REQ0133,D09,Operations Analyst,Senior,Chennai,R013,Medium,2025-09-15,60,Closed - Filled,2025-09-29,24.6,1
+REQ0134,D01,Senior Software Engineer,Entry,Bengaluru,R012,Medium,2024-05-26,75,Closed - Filled,2024-08-18,6.9,1
+REQ0135,D08,Compliance Officer,Senior,Remote,R010,Medium,2024-06-10,60,Closed - Filled,2024-09-10,5.1,2
+REQ0136,D03,Account Manager,Senior,Hyderabad,R011,Medium,2025-09-24,30,Closed - Cancelled,2025-11-02,19.9,1
+REQ0137,D07,HR Generalist,Entry,Pune,R011,Medium,2024-08-08,30,Closed - Filled,2024-09-04,22.8,1
+REQ0138,D05,Customer Success Manager,Entry,Bengaluru,R004,Medium,2024-08-13,75,On Hold,,26.4,1
+REQ0139,D03,Sales Director,Lead,Chennai,R007,High,2024-10-23,60,Closed - Filled,2024-12-07,41.1,1
+REQ0140,D04,SEO Specialist,Entry,Hyderabad,R001,Medium,2024-03-14,75,Open,,12.0,1
+REQ0141,D06,FP&A Manager,Lead,Pune,R002,Medium,2025-03-15,75,Open,,6.8,3
+REQ0142,D03,Business Development Rep,Entry,Mumbai,R007,Medium,2025-01-05,30,Closed - Filled,2025-02-12,4.7,1
+REQ0143,D07,HR Generalist,Mid,Bengaluru,R009,Medium,2024-12-13,45,Closed - Filled,2025-01-28,17.1,1
+REQ0144,D04,SEO Specialist,Mid,Pune,R004,High,2024-12-25,45,Closed - Filled,2025-01-17,5.0,1
+REQ0145,D02,Data Scientist,Manager,Remote,R010,Medium,2025-10-05,75,Closed - Filled,2025-11-13,32.6,3
+REQ0146,D10,Engagement Manager,Senior,Mumbai,R008,High,2025-10-12,60,Open,,29.8,1
+REQ0147,D05,Support Associate,Entry,Pune,R008,Medium,2025-08-28,30,Closed - Filled,2025-10-11,34.1,1
+REQ0148,D05,Customer Success Manager,Manager,Hyderabad,R008,Medium,2025-10-22,30,Closed - Filled,2025-11-06,34.8,3
+REQ0149,D01,QA Engineer,Lead,Delhi NCR,R003,Low,2025-08-08,45,Closed - Filled,2025-10-15,44.6,1
+REQ0150,D06,FP&A Manager,Lead,Hyderabad,R009,Medium,2024-03-27,45,Closed - Filled,2024-04-02,18.0,1
+REQ0151,D06,Accounts Executive,Manager,Bengaluru,R013,Medium,2025-01-31,75,Open,,42.2,1
+REQ0152,D06,Financial Analyst,Manager,Remote,R003,Medium,2025-07-25,75,Closed - Filled,2025-08-16,21.6,1
+REQ0153,D03,Sales Director,Entry,Pune,R009,Medium,2024-11-13,75,Closed - Filled,2025-03-03,41.0,2
+REQ0154,D03,Sales Executive,Entry,Pune,R005,High,2025-10-23,75,Closed - Filled,2025-12-31,37.9,1
+REQ0155,D08,Legal Counsel,Senior,Remote,R013,High,2024-08-19,45,Closed - Filled,2024-10-18,4.4,2
+REQ0156,D09,Operations Analyst,Manager,Mumbai,R010,Medium,2025-11-08,60,Open,,41.1,1
+REQ0157,D10,Consultant,Mid,Hyderabad,R010,High,2025-03-24,30,Closed - Filled,2025-04-13,17.1,2
+REQ0158,D08,Legal Counsel,Lead,Remote,R004,Medium,2025-06-30,45,Closed - Filled,2025-10-28,16.0,3
+REQ0159,D08,Compliance Officer,Lead,Mumbai,R014,High,2024-10-15,75,Closed - Filled,2025-02-19,31.6,1
+REQ0160,D05,Customer Success Manager,Manager,Bengaluru,R012,Low,2025-10-18,75,Open,,34.8,2
+REQ0161,D05,Customer Success Manager,Manager,Mumbai,R014,Medium,2024-06-13,60,Closed - Filled,2024-08-29,24.3,3
+REQ0162,D04,Brand Manager,Lead,Delhi NCR,R006,High,2024-12-23,30,Closed - Filled,2025-01-31,26.5,3
+REQ0163,D06,Financial Analyst,Senior,Remote,R003,High,2024-01-29,60,On Hold,,22.1,1
+REQ0164,D08,Legal Counsel,Entry,Bengaluru,R005,High,2025-04-25,75,Closed - Filled,2025-06-14,9.9,1
+REQ0165,D10,Engagement Manager,Mid,Pune,R002,High,2025-03-09,30,Open,,35.2,1
+REQ0166,D10,Senior Consultant,Lead,Delhi NCR,R009,High,2024-03-05,30,Open,,29.3,1
+REQ0167,D04,Content Strategist,Senior,Mumbai,R010,Medium,2024-10-25,75,Closed - Filled,2025-02-10,7.4,1
+REQ0168,D02,Analytics Manager,Manager,Delhi NCR,R013,Low,2025-01-04,30,On Hold,,32.7,1
+REQ0169,D07,Comp & Benefits Analyst,Senior,Chennai,R001,Medium,2024-02-14,75,On Hold,,7.0,1
+REQ0170,D04,Marketing Executive,Senior,Delhi NCR,R006,Low,2025-08-18,60,Closed - Filled,2025-10-31,7.5,1
+REQ0171,D08,Compliance Officer,Entry,Chennai,R013,Low,2025-10-08,45,Open,,44.5,1
+REQ0172,D04,Marketing Executive,Senior,Delhi NCR,R007,Low,2024-07-23,30,Closed - Filled,2024-09-06,19.2,1
+REQ0173,D05,Customer Success Manager,Entry,Remote,R011,Medium,2025-10-24,45,Closed - Filled,2025-11-14,26.9,1
+REQ0174,D06,Accounts Executive,Lead,Pune,R003,Medium,2025-02-13,75,Open,,21.4,1
+REQ0175,D09,Process Excellence Manager,Manager,Remote,R003,Medium,2024-03-25,75,Closed - Filled,2024-05-18,8.6,1
+REQ0176,D02,BI Developer,Manager,Chennai,R007,High,2025-11-07,60,Closed - Filled,2025-12-17,6.3,1
+REQ0177,D08,Legal Counsel,Entry,Bengaluru,R011,Medium,2024-12-27,75,Closed - Filled,2025-02-28,8.8,1
+REQ0178,D03,Sales Executive,Entry,Mumbai,R013,Medium,2024-05-26,75,Closed - Filled,2024-10-16,43.4,1
+REQ0179,D10,Consultant,Senior,Pune,R008,Medium,2025-09-11,45,Closed - Cancelled,2025-11-14,15.7,1
+REQ0180,D09,Process Excellence Manager,Mid,Bengaluru,R001,Medium,2025-02-11,60,Closed - Cancelled,2025-03-22,4.5,1
+REQ0181,D07,HR Business Partner,Mid,Delhi NCR,R005,Medium,2024-09-25,60,Open,,43.8,3
+REQ0182,D04,Marketing Executive,Lead,Bengaluru,R013,Medium,2024-05-18,30,Closed - Filled,2024-06-21,40.5,2
+REQ0183,D06,FP&A Manager,Senior,Pune,R014,High,2024-12-21,30,Closed - Filled,2025-01-19,26.7,2
+REQ0184,D03,Sales Director,Mid,Remote,R003,High,2025-06-04,45,Closed - Filled,2025-07-12,25.4,1
+REQ0185,D06,FP&A Manager,Manager,Mumbai,R010,Low,2025-08-09,60,Closed - Filled,2025-12-13,29.7,1
+REQ0186,D07,Comp & Benefits Analyst,Manager,Bengaluru,R003,Low,2025-06-22,75,Open,,28.0,1
+REQ0187,D08,Compliance Officer,Manager,Chennai,R010,High,2025-11-27,60,Closed - Filled,2025-12-31,5.9,3
+REQ0188,D07,HR Business Partner,Mid,Pune,R012,High,2024-05-07,45,Closed - Filled,2024-06-11,15.4,3
+REQ0189,D09,Process Excellence Manager,Manager,Pune,R003,Medium,2024-03-21,60,Closed - Filled,2024-06-25,23.0,1
+REQ0190,D02,Analytics Manager,Manager,Mumbai,R003,Medium,2025-10-18,45,Closed - Filled,2025-12-31,44.0,2
+REQ0191,D10,Senior Consultant,Entry,Bengaluru,R001,Low,2025-07-31,30,open,,44.4,2
+REQ0192,D05,Onboarding Specialist,Entry,Hyderabad,R011,Medium,2024-08-03,75,Closed - Filled,2024-08-14,26.0,1
+REQ0193,D05,Support Associate,Entry,Chennai,R001,High,2024-09-07,75,Closed - Filled,2025-01-03,10.7,1
+REQ0194,D08,Legal Counsel,Senior,Chennai,R014,Medium,2024-12-14,45,Closed - Filled,2025-01-07,37.7,1
+REQ0195,D06,FP&A Manager,Lead,Bengaluru,R005,Medium,2025-07-29,30,closed - filled,2025-08-05,39.5,1
+REQ0196,D01,DevOps Engineer,Mid,Remote,R006,Low,2025-01-28,75,Closed - Filled,2025-08-08,5.1,2
+REQ0197,D04,Content Strategist,Senior,Hyderabad,R001,High,2025-05-25,75,Closed - Filled,2025-10-07,10.2,1
+REQ0198,D08,Legal Counsel,Senior,Hyderabad,R010,Low,2024-08-08,60,Closed - Filled,2024-09-12,19.6,1
+REQ0199,D08,Compliance Officer,Lead,Mumbai,R005,Medium,2025-07-03,30,Open,,43.8,2
+REQ0200,D06,Financial Analyst,Mid,Pune,R009,High,2025-02-14,30,Closed - Filled,2025-03-16,21.0,1
+REQ0201,D08,Compliance Officer,Entry,Hyderabad,R006,Medium,2025-09-30,30,Closed - Filled,2025-10-31,6.3,1
+REQ0202,D06,Financial Analyst,Entry,Bengaluru,R003,Medium,2024-07-22,75,Closed - Filled,2024-10-06,44.9,2
+REQ0203,D09,Process Excellence Manager,Manager,Pune,R003,Medium,2024-06-01,45,Closed - Filled,2024-07-18,35.5,1
+REQ0204,D05,Onboarding Specialist,Senior,Hyderabad,R014,High,2024-12-10,75,Open,,42.7,1
+REQ0205,D02,Data Engineer,Entry,Delhi NCR,R008,High,2025-08-20,60,Open,,38.8,1
+REQ0206,D10,Engagement Manager,Mid,Delhi NCR,R011,Medium,2024-08-21,30,Closed - Filled,2024-09-10,43.1,2
+REQ0207,D07,Talent Acquisition Specialist,Entry,Mumbai,R001,Medium,2025-11-28,45,Closed - Filled,2025-12-06,13.4,1
+REQ0208,D07,Talent Acquisition Specialist,Entry,Chennai,R003,Medium,2025-02-24,75,Open,,31.5,1
+REQ0209,D08,Compliance Officer,Manager,Pune,R009,Medium,2024-11-17,45,Closed - Filled,2024-11-26,31.5,2
+REQ0210,D05,Onboarding Specialist,Senior,Delhi NCR,R005,High,2025-05-10,45,On Hold,,25.3,3
+REQ0211,D05,Support Associate,Senior,Delhi NCR,R013,Medium,2024-07-31,75,Closed - Filled,2024-12-21,25.3,1
+REQ0212,D10,Engagement Manager,Lead,Remote,R006,Low,2025-07-10,75,Open,,38.9,2
+REQ0213,D05,Customer Success Manager,Lead,Chennai,R005,Medium,2024-10-21,30,Closed - Filled,2025-01-15,20.5,1
+REQ0214,D09,Process Excellence Manager,Manager,Chennai,R010,High,2025-07-29,60,Closed - Filled,2025-12-24,5.2,1
+REQ0215,D09,Operations Analyst,Lead,Pune,R012,Medium,2025-10-15,45,Closed - Filled,2025-12-13,12.7,1
+REQ0216,D03,Sales Executive,Lead,Hyderabad,R011,High,2025-07-17,45,Closed - Filled,2025-10-15,4.6,3
+REQ0217,D06,Accounts Executive,Entry,Chennai,R010,High,2025-10-23,30,Open,,18.4,2
+REQ0218,D01,Senior Software Engineer,Entry,Remote,R007,Medium,2025-03-03,45,On Hold,,28.2,1
+REQ0219,D05,Customer Success Manager,Entry,Pune,R005,Medium,2024-01-10,60,Closed - Filled,2024-01-28,18.3,1
+REQ0220,D09,Process Excellence Manager,Entry,Pune,R003,Medium,2024-05-17,75,closed - filled,2024-05-25,36.1,1
+REQ0221,D03,Sales Executive,Mid,Mumbai,R010,Low,2024-12-11,60,Closed - Filled,2025-04-28,42.9,2
+REQ0222,D07,HR Generalist,Mid,Mumbai,R008,Medium,2024-03-29,75,Closed - Cancelled,2024-04-16,42.0,1
+REQ0223,D05,Support Associate,Senior,Pune,R010,Medium,2024-08-29,75,Open,,24.2,1
+REQ0224,D06,FP&A Manager,Lead,Pune,R003,Medium,2024-08-29,30,Closed - Cancelled,2024-09-18,24.2,1
+REQ0225,D05,Onboarding Specialist,Mid,Mumbai,R003,Medium,2024-04-30,60,Closed - Filled,2024-05-10,30.0,1
+REQ0226,D10,Senior Consultant,Mid,Remote,R004,Medium,2025-03-01,75,Open,,13.8,1
+REQ0227,D02,Analytics Manager,Manager,Bengaluru,R001,Low,2025-04-02,60,Closed - Filled,2025-06-06,18.2,3
+REQ0228,D04,Content Strategist,Lead,Bengaluru,R011,High,2024-06-17,60,Open,,40.8,1
+REQ0229,D02,Analytics Manager,Manager,Hyderabad,R008,Medium,2025-04-01,30,Closed - Filled,2025-04-12,31.4,1
+REQ0230,D05,Onboarding Specialist,Entry,Chennai,R004,Medium,2024-01-23,75,Closed - Filled,2024-03-08,10.9,1
+REQ0231,D06,FP&A Manager,Entry,Hyderabad,R001,High,2024-03-06,30,On Hold,,15.4,1
+REQ0232,D03,Business Development Rep,Lead,Hyderabad,R002,Medium,2025-01-18,75,Closed - Filled,2025-03-02,7.6,1
+REQ0233,D09,Operations Analyst,Manager,Hyderabad,R009,High,2025-10-31,60,Closed - Filled,2025-12-17,18.9,3
+REQ0234,D01,Software Engineer,Manager,Hyderabad,R009,Medium,2024-11-01,75,Closed - Cancelled,2024-11-27,32.3,1
+REQ0235,D08,Compliance Officer,Entry,Bengaluru,R013,Medium,2024-06-07,60,Closed - Filled,2024-07-06,41.8,1
+REQ0236,D01,Senior Software Engineer,Entry,Hyderabad,R010,Medium,2024-07-30,30,Closed - Filled,2024-08-28,15.4,2
+REQ0237,D04,Marketing Executive,Mid,Remote,R014,Medium,2025-02-15,75,Closed - Filled,2025-05-22,12.6,1
+REQ0238,D05,Customer Success Manager,Senior,Mumbai,R005,Low,2025-08-12,60,Closed - Filled,2025-11-04,23.9,3
+REQ0239,D09,Operations Analyst,Manager,Delhi NCR,R012,Low,2025-02-27,60,Closed - Filled,2025-03-11,34.6,1
+REQ0240,D07,Comp & Benefits Analyst,Lead,Remote,R009,Medium,2024-02-18,60,On Hold,,5.5,1
+REQ0241,D03,Sales Director,Lead,Mumbai,R014,High,2025-01-20,45,Open,,14.3,2
+REQ0242,D03,Business Development Rep,Manager,Delhi NCR,R003,Medium,2024-02-29,75,On Hold,,33.2,1
+REQ0243,D06,FP&A Manager,Entry,Delhi NCR,R012,Low,2024-03-21,75,Open,,40.7,1
+REQ0244,D07,HR Business Partner,Manager,Chennai,R011,Medium,2024-03-15,45,Open,,25.0,1
+REQ0245,D06,Accounts Executive,Entry,Chennai,R013,Medium,2024-01-16,45,On Hold,,25.8,1
+REQ0246,D10,Engagement Manager,Manager,Pune,R013,High,2024-07-28,75,open,,8.4,1
+REQ0247,D06,Accounts Executive,Lead,Hyderabad,R002,Low,2024-09-24,60,Closed - Filled,2025-01-22,25.8,2
+REQ0248,D06,Financial Analyst,Manager,Remote,R004,Medium,2025-01-14,60,Closed - Filled,2025-02-09,4.8,1
+REQ0249,D09,Process Excellence Manager,Mid,Hyderabad,R010,Low,2024-10-29,45,Closed - Filled,2024-11-16,12.7,1
+REQ0250,D06,Accounts Executive,Senior,Mumbai,R003,Medium,2025-05-15,75,Closed - Filled,2025-06-17,28.3,1
+REQ0251,D09,Operations Analyst,Entry,Remote,R011,High,2025-06-20,30,Open,,31.8,1
+REQ0252,D03,Account Manager,Manager,Hyderabad,R006,High,2024-03-10,45,Closed - Filled,2024-04-08,24.4,1
+REQ0253,D10,Senior Consultant,Manager,Delhi NCR,R007,High,2025-11-06,75,Closed - Filled,2025-12-31,34.6,1
+REQ0254,D05,Onboarding Specialist,Lead,Remote,R003,High,2024-10-20,30,Closed - Filled,2024-11-01,9.2,1
+REQ0255,D03,Account Manager,Senior,Remote,R007,High,2024-07-15,60,Open,,15.6,3
+REQ0256,D08,Legal Counsel,Entry,Chennai,R014,Medium,2024-08-19,60,Closed - Cancelled,2024-12-19,18.6,1
+REQ0257,D07,Comp & Benefits Analyst,Entry,Chennai,R003,High,2025-01-21,75,Closed - Filled,2025-02-08,10.3,2
+REQ0258,D06,FP&A Manager,Manager,Hyderabad,R005,High,2024-04-07,30,closed - filled,2024-05-14,10.6,1
+REQ0259,D05,Onboarding Specialist,Senior,Bengaluru,R004,Medium,2025-07-31,30,Closed - Filled,2025-08-15,40.8,2
+REQ0260,D07,HR Business Partner,Manager,Remote,R014,Medium,2024-11-02,45,Closed - Filled,2024-11-20,25.5,2

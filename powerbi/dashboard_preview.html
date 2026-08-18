@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HR Recruitment Analytics — Executive Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg:#0B1120; --panel:#111A2E; --panel-2:#0E1626; --line:#1E2A42;
+    --text:#E8EDF4; --muted:#8A97AC; --accent:#00C2A8; --accent-dim:#0B3B36;
+    --amber:#F4A300; --red:#E15C5C; --blue:#4C8DFF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;}
+  .num{font-variant-numeric:tabular-nums;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0D1524,#0B1120);}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{width:34px;height:34px;border-radius:8px;background:conic-gradient(from 220deg,var(--accent),var(--blue),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;color:#04120F;font-size:15px;}
+  .brand h1{font-size:17px;letter-spacing:.2px;}
+  .brand span{color:var(--muted);font-size:12px;}
+  .meta{color:var(--muted);font-size:12px;text-align:right;}
+
+  .tabs{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--panel-2);overflow-x:auto;}
+  .tab{padding:13px 16px;font-size:13px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-weight:500;}
+  .tab.active{color:var(--text);border-bottom-color:var(--accent);}
+  .tab:hover{color:var(--text);}
+
+  .page{display:none;padding:22px 28px 40px;max-width:1400px;margin:0 auto;}
+  .page.active{display:block;}
+
+  .kpirow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px;}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden;}
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);}
+  .kpi.warn::before{background:var(--amber);}
+  .kpi.bad::before{background:var(--red);}
+  .kpi .label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
+  .kpi .value{font-size:26px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+  .kpi .sub{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;}
+  .panel h3{font-size:14px;margin-bottom:14px;font-weight:600;}
+  .panel h3 .tag{float:right;font-size:11px;color:var(--muted);font-weight:400;font-family:'Inter',sans-serif;}
+  canvas{max-height:280px;}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding:8px 10px;border-bottom:1px solid var(--line);}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;}
+  .pill.green{background:rgba(0,194,168,.15);color:var(--accent);}
+  .pill.amber{background:rgba(244,163,0,.15);color:var(--amber);}
+  .pill.red{background:rgba(225,92,92,.15);color:var(--red);}
+
+  .funnel{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+  .frow{display:flex;align-items:center;gap:10px;}
+  .flabel{width:100px;font-size:12px;color:var(--muted);}
+  .fbar{height:26px;border-radius:4px;background:linear-gradient(90deg,var(--accent),#0C8577);display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#04120F;min-width:36px;}
+  .fpct{width:50px;text-align:right;font-size:12px;color:var(--muted);}
+
+  .insight{font-size:12.5px;line-height:1.6;color:var(--muted);border-left:2px solid var(--accent);padding:6px 0 6px 12px;margin-bottom:10px;}
+  .insight b{color:var(--text);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">TA</div>
+    <div><h1>HR Recruitment Analytics</h1><span>FY24–FY25 &nbsp;•&nbsp; Talent Acquisition Command Center</span></div>
+  </div>
+  <div class="meta">Data through Dec 2025 &nbsp;|&nbsp; Refreshed daily &nbsp;|&nbsp; Confidential — Internal Use</div>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-page="p1">Executive Overview</div>
+  <div class="tab" data-page="p2">Funnel & Interviews</div>
+  <div class="tab" data-page="p3">Source Effectiveness</div>
+  <div class="tab" data-page="p4">Recruiter Scorecard</div>
+  <div class="tab" data-page="p5">Offers & Diversity</div>
+</div>
+
+<!-- PAGE 1: EXECUTIVE OVERVIEW -->
+<div class="page active" id="p1">
+  <div class="kpirow">
+    <div class="kpi"><div class="label">Total Requisitions</div><div class="value num">260</div><div class="sub">24-month period</div></div>
+    <div class="kpi warn"><div class="label">Fill Rate</div><div class="value num">61.9%</div><div class="sub">161 of 260 filled</div></div>
+    <div class="kpi warn"><div class="label">Avg Time-to-Fill</div><div class="value num">55.9 <span style="font-size:14px;">days</span></div><div class="sub">vs ~52 day target</div></div>
+    <div class="kpi"><div class="label">Total Hires</div><div class="value num">416</div><div class="sub">12.3% applied→hire rate</div></div>
+    <div class="kpi"><div class="label">Offer Acceptance</div><div class="value num">65.8%</div><div class="sub">494 accepted / 751 offers</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Requisitions Opened vs Filled — Monthly Trend <span class="tag">Jan 2024–Dec 2025</span></h3>
+      <canvas id="chartTrend"></canvas>
+    </div>
+    <div class="panel">
+      <h3>Key Insights</h3>
+      <div class="insight"><b>Referral is the highest-ROI channel</b> — 14.8% conversion vs 10.4–12.8% for all other sources, yet receives similar application volume. Shifting spend toward referral incentives could lift hires without adding requisitions.</div>
+      <div class="insight"><b>Time-to-fill is 8% behind target</b> in Consulting, Sales-Mid and Technology-Mid roles specifically — these three segments are the biggest drag on the enterprise TAT average.</div>
+      <div class="insight"><b>Interview attrition is concentrated early</b> — HR Screening and Technical Round 1 together account for the largest share of candidate drop-off; pass rates recover slightly by the Final round.</div>
+      <div class="insight"><b>1 in 4 offers is declined</b>, most often for personal reasons or a slow process — both addressable through faster offer cycles and structured stay-interviews with counter-offer risk flags.</div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="panel"><h3>Requisition Status</h3><canvas id="chartStatus"></canvas></div>
+    <div class="panel" style="grid-column:span 2;">
+      <h3>Candidate Funnel</h3>
+      <div class="funnel" id="funnelP1"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: FUNNEL & INTERVIEWS -->
+<div class="page" id="p2">
+  <div class="grid2">
+    <div class="panel">
+      <h3>Full Recruitment Funnel</h3>
+      <div class="funnel" id="funnelP2"></div>
+    </div>
+    <div class="panel">
+      <h3>Interview Round Pass Rate vs No-Show Rate</h3>
+      <canvas id="chartRounds"></canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Interview Round Detail</h3>
+    <table>
+      <thead><tr><th>Round</th><th>Scheduled</th><th>Passed</th><th>No-Shows</th><th>Pass Rate</th><th>No-Show Rate</th></tr></thead>
+      <tbody id="roundTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PAGE 3: SOURCE EFFECTIVENESS -->
+<div class="page" id="p3">
+  <div class="grid2">
+    <div class="panel">
+      <h3>Applications vs Hires by Source</h3>
+      <canvas id="chartSource"></canvas>
+    </div>
+    <div class="panel">
+      <h3>Conversion Rate by Source (ranked)</h3>
+      <canvas id="chartSourceConv"></canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Source Performance Table</h3>
+    <table>
+      <thead><tr><th>Source</th><th>Applications</th><th>Hires</th><th>Conversion Rate</th></tr></thead>
+      <tbody id="sourceTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- PAGE 4: RECRUITER SCORECARD -->
+<div class="page" id="p4">
+  <div class="grid2">
+    <div class="panel">
+      <h3>Fill Rate % by Recruiter (ranked)</h3>
+      <canvas id="chartRecruiter"></canvas>
+    </div>
+    <div class="panel">
+      <h3>Scorecard</h3>
+      <table>
+        <thead><tr><th>Recruiter</th><th>Team</th><th>Assigned</th><th>Filled</th><th>Fill %</th><th>Avg TAT</th></tr></thead>
+        <tbody id="recruiterTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: OFFERS & DIVERSITY -->
+<div class="page" id="p5">
+  <div class="kpirow" style="grid-template-columns:repeat(3,1fr);">
+    <div class="kpi"><div class="label">Offers Accepted</div><div class="value num">65.8%</div><div class="sub">494 of 751</div></div>
+    <div class="kpi bad"><div class="label">Offers Declined</div><div class="value num">24.0%</div><div class="sub">180 of 751</div></div>
+    <div class="kpi warn"><div class="label">Offers Pending</div><div class="value num">10.3%</div><div class="sub">77 of 751</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Top Offer Decline Reasons</h3>
+      <canvas id="chartDecline"></canvas>
+    </div>
+    <div class="panel">
+      <h3>Gender Distribution Across Funnel Stages</h3>
+      <canvas id="chartDiversity"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"funnel_overview": [{"stage": "Applied", "candidate_count": 320, "pct_of_total_applied": 9.4}, {"stage": "Screening", "candidate_count": 906, "pct_of_total_applied": 26.7}, {"stage": "Interviewing", "candidate_count": 907, "pct_of_total_applied": 26.7}, {"stage": "Offer", "candidate_count": 324, "pct_of_total_applied": 9.6}, {"stage": "Hired", "candidate_count": 416, "pct_of_total_applied": 12.3}, {"stage": "Rejected", "candidate_count": 454, "pct_of_total_applied": 13.4}, {"stage": "Withdrawn", "candidate_count": 64, "pct_of_total_applied": 1.9}], "monthly_hiring_trend": [{"open_month": "2024-01", "reqs_opened": 7, "reqs_filled": 3}, {"open_month": "2024-02", "reqs_opened": 9, "reqs_filled": 2}, {"open_month": "2024-03", "reqs_opened": 15, "reqs_filled": 8}, {"open_month": "2024-04", "reqs_opened": 8, "reqs_filled": 7}, {"open_month": "2024-05", "reqs_opened": 9, "reqs_filled": 8}, {"open_month": "2024-06", "reqs_opened": 9, "reqs_filled": 7}, {"open_month": "2024-07", "reqs_opened": 12, "reqs_filled": 8}, {"open_month": "2024-08", "reqs_opened": 12, "reqs_filled": 6}, {"open_month": "2024-09", "reqs_opened": 8, "reqs_filled": 5}, {"open_month": "2024-10", "reqs_opened": 16, "reqs_filled": 11}, {"open_month": "2024-11", "reqs_opened": 12, "reqs_filled": 7}, {"open_month": "2024-12", "reqs_opened": 13, "reqs_filled": 9}, {"open_month": "2025-01", "reqs_opened": 14, "reqs_filled": 10}, {"open_month": "2025-02", "reqs_opened": 11, "reqs_filled": 8}, {"open_month": "2025-03", "reqs_opened": 13, "reqs_filled": 3}, {"open_month": "2025-04", "reqs_opened": 14, "reqs_filled": 10}, {"open_month": "2025-05", "reqs_opened": 6, "reqs_filled": 5}, {"open_month": "2025-06", "reqs_opened": 7, "reqs_filled": 3}, {"open_month": "2025-07", "reqs_opened": 12, "reqs_filled": 8}, {"open_month": "2025-08", "reqs_opened": 17, "reqs_filled": 12}, {"open_month": "2025-09", "reqs_opened": 9, "reqs_filled": 6}, {"open_month": "2025-10", "reqs_opened": 17, "reqs_filled": 8}, {"open_month": "2025-11", "reqs_opened": 9, "reqs_filled": 7}, {"open_month": "2025-12", "reqs_opened": 1, "reqs_filled": 0}], "source_effectiveness": [{"source": "Referral", "applications": 432, "hires": 64, "conversion_rate_pct": 14.81}, {"source": "Linkedin", "applications": 407, "hires": 52, "conversion_rate_pct": 12.78}, {"source": "Naukri", "applications": 440, "hires": 56, "conversion_rate_pct": 12.73}, {"source": "Career Site", "applications": 426, "hires": 54, "conversion_rate_pct": 12.68}, {"source": "Job Fair", "applications": 421, "hires": 52, "conversion_rate_pct": 12.35}, {"source": "Indeed", "applications": 410, "hires": 47, "conversion_rate_pct": 11.46}, {"source": "Agency", "applications": 452, "hires": 49, "conversion_rate_pct": 10.84}, {"source": "Campus Drive", "applications": 403, "hires": 42, "conversion_rate_pct": 10.42}], "recruiter_scorecard": [{"recruiter_id": "R006", "recruiter_name": "Connie Lawrence", "recruiter_team": "Business Hiring", "reqs_assigned": 15, "reqs_filled": 12, "avg_tat_days": 58.6, "fill_rate_pct": 80.0}, {"recruiter_id": "R003", "recruiter_name": "Angie Henderson", "recruiter_team": "Business Hiring", "reqs_assigned": 28, "reqs_filled": 20, "avg_tat_days": 50.7, "fill_rate_pct": 71.4}, {"recruiter_id": "R004", "recruiter_name": "Daniel Wagner", "recruiter_team": "Tech Hiring", "reqs_assigned": 10, "reqs_filled": 7, "avg_tat_days": 41.0, "fill_rate_pct": 70.0}, {"recruiter_id": "R010", "recruiter_name": "Ryan Munoz", "recruiter_team": "Business Hiring", "reqs_assigned": 20, "reqs_filled": 14, "avg_tat_days": 67.9, "fill_rate_pct": 70.0}, {"recruiter_id": "R007", "recruiter_name": "Abigail Shaffer", "recruiter_team": "Tech Hiring", "reqs_assigned": 15, "reqs_filled": 10, "avg_tat_days": 45.9, "fill_rate_pct": 66.7}, {"recruiter_id": "R012", "recruiter_name": "Jamie Arnold", "recruiter_team": "Campus Hiring", "reqs_assigned": 17, "reqs_filled": 11, "avg_tat_days": 51.4, "fill_rate_pct": 64.7}, {"recruiter_id": "R005", "recruiter_name": "Cristian Santos", "recruiter_team": "Tech Hiring", "reqs_assigned": 22, "reqs_filled": 14, "avg_tat_days": 56.1, "fill_rate_pct": 63.6}, {"recruiter_id": "R011", "recruiter_name": "Monica Herrera", "recruiter_team": "Campus Hiring", "reqs_assigned": 22, "reqs_filled": 14, "avg_tat_days": 33.7, "fill_rate_pct": 63.6}, {"recruiter_id": "R013", "recruiter_name": "Lisa Hensley", "recruiter_team": "Leadership Hiring", "reqs_assigned": 17, "reqs_filled": 10, "avg_tat_days": 62.6, "fill_rate_pct": 58.8}, {"recruiter_id": "R014", "recruiter_name": "Michele Williams", "recruiter_team": "Campus Hiring", "reqs_assigned": 21, "reqs_filled": 12, "avg_tat_days": 75.9, "fill_rate_pct": 57.1}, {"recruiter_id": "R002", "recruiter_name": "Noah Rhodes", "recruiter_team": "Campus Hiring", "reqs_assigned": 16, "reqs_filled": 9, "avg_tat_days": 62.1, "fill_rate_pct": 56.2}, {"recruiter_id": "R009", "recruiter_name": "Gabrielle Davis", "recruiter_team": "Campus Hiring", "reqs_assigned": 19, "reqs_filled": 10, "avg_tat_days": 54.2, "fill_rate_pct": 52.6}, {"recruiter_id": "R001", "recruiter_name": "Allison Hill", "recruiter_team": "Tech Hiring", "reqs_assigned": 21, "reqs_filled": 10, "avg_tat_days": 62.1, "fill_rate_pct": 47.6}, {"recruiter_id": "R008", "recruiter_name": "Gina Moore", "recruiter_team": "Leadership Hiring", "reqs_assigned": 17, "reqs_filled": 8, "avg_tat_days": 53.8, "fill_rate_pct": 47.1}], "offer_status_summary": [{"offer_status": "Accepted", "count": 494, "pct": 65.8}, {"offer_status": "Declined", "count": 180, "pct": 24.0}, {"offer_status": "Pending", "count": 77, "pct": 10.3}], "decline_reasons": [{"decline_reason": "Personal Reasons", "count": 36}, {"decline_reason": "Slow Process / Lost Interest", "count": 35}, {"decline_reason": "Counter-offer from Current Employer", "count": 34}, {"decline_reason": "Location / Relocation Issue", "count": 27}, {"decline_reason": "Compensation Mismatch", "count": 24}, {"decline_reason": "Better Offer Elsewhere", "count": 24}], "interview_round_stats": [{"round_name": "HR Screening", "scheduled": 2132, "passed": 1303, "no_shows": 129, "pass_rate_pct": 61.1, "no_show_rate_pct": 6.1}, {"round_name": "Technical Round 1", "scheduled": 1235, "passed": 797, "no_shows": 66, "pass_rate_pct": 64.5, "no_show_rate_pct": 5.3}, {"round_name": "Technical Round 2", "scheduled": 683, "passed": 414, "no_shows": 41, "pass_rate_pct": 60.6, "no_show_rate_pct": 6.0}, {"round_name": "Managerial Round", "scheduled": 340, "passed": 193, "no_shows": 18, "pass_rate_pct": 56.8, "no_show_rate_pct": 5.3}, {"round_name": "Final / HR Round", "scheduled": 117, "passed": 72, "no_shows": 6, "pass_rate_pct": 61.5, "no_show_rate_pct": 5.1}], "diversity_by_stage": [{"current_stage": "Applied", "Female": 102, "Male": 108, "Other": 110}, {"current_stage": "Hired", "Female": 143, "Male": 145, "Other": 128}, {"current_stage": "Interviewing", "Female": 303, "Male": 292, "Other": 312}, {"current_stage": "Offer", "Female": 112, "Male": 117, "Other": 95}, {"current_stage": "Rejected", "Female": 160, "Male": 153, "Other": 141}, {"current_stage": "Screening", "Female": 315, "Male": 308, "Other": 283}, {"current_stage": "Withdrawn", "Female": 23, "Male": 21, "Other": 20}]};
+
+Chart.defaults.color = '#8A97AC';
+Chart.defaults.font.family = "'Inter',sans-serif";
+Chart.defaults.borderColor = '#1E2A42';
+const ACCENT='#00C2A8', BLUE='#4C8DFF', AMBER='#F4A300', RED='#E15C5C', GRID='#1E2A42';
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.page).classList.add('active');
+  });
+});
+
+// Funnel renderer
+function renderFunnel(containerId){
+  const el = document.getElementById(containerId);
+  const max = Math.max(...DATA.funnel_overview.map(d=>d.candidate_count));
+  el.innerHTML = DATA.funnel_overview.map(d=>`
+    <div class="frow">
+      <div class="flabel">${d.stage}</div>
+      <div class="fbar" style="width:${Math.max(8,d.candidate_count/max*70)}%">${d.candidate_count}</div>
+      <div class="fpct">${d.pct_of_total_applied}%</div>
+    </div>`).join('');
+}
+renderFunnel('funnelP1');
+renderFunnel('funnelP2');
+
+// Page 1: Trend chart
+new Chart(document.getElementById('chartTrend'), {
+  type:'bar',
+  data:{
+    labels: DATA.monthly_hiring_trend.map(d=>d.open_month),
+    datasets:[
+      {type:'bar', label:'Opened', data:DATA.monthly_hiring_trend.map(d=>d.reqs_opened), backgroundColor:'#1E2A42', borderRadius:3},
+      {type:'line', label:'Filled', data:DATA.monthly_hiring_trend.map(d=>d.reqs_filled), borderColor:ACCENT, backgroundColor:ACCENT, tension:.35, pointRadius:2}
+    ]
+  },
+  options:{plugins:{legend:{labels:{boxWidth:10}}}, scales:{x:{grid:{color:GRID}},y:{grid:{color:GRID}}}}
+});
+
+// Page 1: status donut
+new Chart(document.getElementById('chartStatus'),{
+  type:'doughnut',
+  data:{labels:['Filled','Open','On Hold','Cancelled'], datasets:[{data:[161,58,21,20], backgroundColor:[ACCENT,BLUE,AMBER,RED], borderColor:'#111A2E', borderWidth:2}]},
+  options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}}}
+});
+
+// Page 2: interview rounds
+new Chart(document.getElementById('chartRounds'),{
+  type:'bar',
+  data:{
+    labels:DATA.interview_round_stats.map(d=>d.round_name),
+    datasets:[
+      {label:'Pass Rate %', data:DATA.interview_round_stats.map(d=>d.pass_rate_pct), backgroundColor:ACCENT, borderRadius:3},
+      {label:'No-Show Rate %', data:DATA.interview_round_stats.map(d=>d.no_show_rate_pct), backgroundColor:RED, borderRadius:3}
+    ]
+  },
+  options:{plugins:{legend:{labels:{boxWidth:10}}}, scales:{x:{grid:{display:false}},y:{grid:{color:GRID}}}}
+});
+document.getElementById('roundTable').innerHTML = DATA.interview_round_stats.map(d=>`
+  <tr><td>${d.round_name}</td><td class="num">${d.scheduled}</td><td class="num">${d.passed}</td><td class="num">${d.no_shows}</td>
+  <td class="num">${d.pass_rate_pct}%</td><td class="num">${d.no_show_rate_pct}%</td></tr>`).join('');
+
+// Page 3: source charts
+new Chart(document.getElementById('chartSource'),{
+  type:'bar',
+  data:{labels:DATA.source_effectiveness.map(d=>d.source),
+    datasets:[
+      {label:'Applications', data:DATA.source_effectiveness.map(d=>d.applications), backgroundColor:'#1E2A42', borderRadius:3},
+      {label:'Hires', data:DATA.source_effectiveness.map(d=>d.hires), backgroundColor:ACCENT, borderRadius:3}
+    ]},
+  options:{plugins:{legend:{labels:{boxWidth:10}}}, scales:{x:{grid:{display:false}},y:{grid:{color:GRID}}}}
+});
+const srcSorted=[...DATA.source_effectiveness].sort((a,b)=>b.conversion_rate_pct-a.conversion_rate_pct);
+new Chart(document.getElementById('chartSourceConv'),{
+  type:'bar',
+  data:{labels:srcSorted.map(d=>d.source),
+    datasets:[{label:'Conversion %', data:srcSorted.map(d=>d.conversion_rate_pct), backgroundColor:srcSorted.map((d,i)=>i===0?ACCENT:BLUE), borderRadius:3}]},
+  options:{indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{grid:{color:GRID}},y:{grid:{display:false}}}}
+});
+document.getElementById('sourceTable').innerHTML = srcSorted.map(d=>`
+  <tr><td>${d.source}</td><td class="num">${d.applications}</td><td class="num">${d.hires}</td>
+  <td class="num">${d.conversion_rate_pct}%</td></tr>`).join('');
+
+// Page 4: recruiter
+const recSorted=[...DATA.recruiter_scorecard].sort((a,b)=>b.fill_rate_pct-a.fill_rate_pct);
+new Chart(document.getElementById('chartRecruiter'),{
+  type:'bar',
+  data:{labels:recSorted.map(d=>d.recruiter_name),
+    datasets:[{label:'Fill Rate %', data:recSorted.map(d=>d.fill_rate_pct),
+      backgroundColor:recSorted.map(d=>d.fill_rate_pct>=70?ACCENT:d.fill_rate_pct>=55?AMBER:RED), borderRadius:3}]},
+  options:{indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{grid:{color:GRID}},y:{grid:{display:false},ticks:{font:{size:10.5}}}}}
+});
+document.getElementById('recruiterTable').innerHTML = recSorted.map(d=>{
+  const cls = d.fill_rate_pct>=70?'green':d.fill_rate_pct>=55?'amber':'red';
+  return `<tr><td>${d.recruiter_name}</td><td>${d.recruiter_team}</td><td class="num">${d.reqs_assigned}</td>
+  <td class="num">${d.reqs_filled}</td><td><span class="pill ${cls}">${d.fill_rate_pct}%</span></td><td class="num">${d.avg_tat_days}d</td></tr>`;
+}).join('');
+
+// Page 5: decline reasons + diversity
+new Chart(document.getElementById('chartDecline'),{
+  type:'bar',
+  data:{labels:DATA.decline_reasons.map(d=>d.decline_reason),
+    datasets:[{data:DATA.decline_reasons.map(d=>d.count), backgroundColor:RED, borderRadius:3}]},
+  options:{indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{grid:{color:GRID}},y:{grid:{display:false},ticks:{font:{size:10.5}}}}}
+});
+new Chart(document.getElementById('chartDiversity'),{
+  type:'bar',
+  data:{labels:DATA.diversity_by_stage.map(d=>d.current_stage),
+    datasets:[
+      {label:'Female', data:DATA.diversity_by_stage.map(d=>d.Female), backgroundColor:ACCENT, stack:'s'},
+      {label:'Male', data:DATA.diversity_by_stage.map(d=>d.Male), backgroundColor:BLUE, stack:'s'},
+      {label:'Other', data:DATA.diversity_by_stage.map(d=>d.Other), backgroundColor:AMBER, stack:'s'}
+    ]},
+  options:{plugins:{legend:{labels:{boxWidth:10}}}, scales:{x:{grid:{display:false},stacked:true},y:{grid:{color:GRID},stacked:true}}}
+});
+</script>
+</body>
+</html>

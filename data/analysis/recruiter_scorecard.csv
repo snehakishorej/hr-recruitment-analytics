@@ -1,0 +1,15 @@
+recruiter_id,recruiter_name,recruiter_team,reqs_assigned,reqs_filled,avg_tat_days,fill_rate_pct
+R006,Connie Lawrence,Business Hiring,15,12,58.6,80.0
+R003,Angie Henderson,Business Hiring,28,20,50.7,71.4
+R004,Daniel Wagner,Tech Hiring,10,7,41.0,70.0
+R010,Ryan Munoz,Business Hiring,20,14,67.9,70.0
+R007,Abigail Shaffer,Tech Hiring,15,10,45.9,66.7
+R012,Jamie Arnold,Campus Hiring,17,11,51.4,64.7
+R005,Cristian Santos,Tech Hiring,22,14,56.1,63.6
+R011,Monica Herrera,Campus Hiring,22,14,33.7,63.6
+R013,Lisa Hensley,Leadership Hiring,17,10,62.6,58.8
+R014,Michele Williams,Campus Hiring,21,12,75.9,57.1
+R002,Noah Rhodes,Campus Hiring,16,9,62.1,56.2
+R009,Gabrielle Davis,Campus Hiring,19,10,54.2,52.6
+R001,Allison Hill,Tech Hiring,21,10,62.1,47.6
+R008,Gina Moore,Leadership Hiring,17,8,53.8,47.1

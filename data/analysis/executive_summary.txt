@@ -1,0 +1,12 @@
+
+EXECUTIVE SUMMARY - RECRUITMENT ANALYTICS
+==========================================
+Total requisitions opened      : 260
+Requisitions filled            : 161 (61.9%)
+Average Time-to-Fill (days)    : 55.9
+Total candidate applications   : 3,391
+Overall Applied -> Hire rate   : 12.27%
+Offer acceptance rate          : 65.8%
+Avg. offer-to-joining (days)   : 30.3
+Top sourcing channel (by conv.): Referral (14.81%)
+Top decline reason             : Personal Reasons
